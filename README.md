@@ -1,12 +1,23 @@
 # Brewly
 
-**Find your next favorite cup.** Brewly is a warm, full-stack cafe finder built with JavaScript, React, Vite and Node.js. It brings in live cafe data from the Google Places API (New) and presents it on an interactive map, with filters, a saved shortlist and rich cafe details.
+**Find your next favorite cup.** Brewly is a warm, full-stack cafe finder built with JavaScript, React, Vite and Node.js. It connects to live cafe data from the Google Places API (New) and presents it on an interactive map, with filters, a saved shortlist and rich cafe details.
 
-![Brewly desktop preview](docs/preview-desktop.webp)
+![Brewly desktop overview](docs/preview-desktop.webp)
+
+## Screenshots
+
+| Search, filters and map | Cafe details |
+| --- | --- |
+| ![Cafe search results with filters and map](docs/preview-results.webp) | ![Cafe detail panel](docs/preview-drawer.webp) |
+| **Saved shortlist** | **Mobile views** |
+| ![Saved cafes shortlist](docs/preview-saved.webp) | ![Brewly on mobile](docs/preview-mobile-pair.webp) |
+
+The included demo runs with clearly labeled sample cafes in five cities. Add a Google Places API key to switch the same interface to live results.
 
 ## Highlights
 
-- **Live cafe data from Google Maps** — nearby cafes with ratings, review counts, price level, current open status, weekly hours, photos, addresses, phone numbers and websites.
+- **Google Maps live mode** — connect a Google Places API (New) key to show nearby cafes with ratings, review counts, price levels, current open status, weekly hours, photos, addresses, phone numbers and websites.
+- **No-key preview mode** — without a key, Brewly runs with clearly labeled sample cafes in San Francisco, New York, Austin, London and Lisbon.
 - **Search that understands places** — autocomplete for cities, neighborhoods and addresses, plus a "Use my location" button.
 - **Useful filters** — open now, top rated (4.5+) and outdoor seating, with a search radius from 1 to 15 km (shown in miles or kilometers).
 - **Flexible sorting** — recommended, top rated, nearest or most reviewed.
@@ -14,11 +25,6 @@
 - **Rich detail panel** — large photo, summary, feature chips, weekly hours with today highlighted, a review highlight, directions, website and call actions.
 - **Saved cafes** — keep a shortlist in the browser. Your location, radius, unit and saved places persist between visits.
 - **Polished responsive design** — works from small phones to wide desktops, with keyboard support, focus handling and reduced-motion support.
-- **Preview mode** — without any configuration, Brewly runs with clearly labelled sample cafes in San Francisco, New York, Austin, London and Lisbon.
-
-| Detail panel | Mobile |
-| --- | --- |
-| ![Brewly detail panel](docs/preview-drawer.webp) | ![Brewly mobile view](docs/preview-mobile.webp) |
 
 ## Quick start
 
@@ -46,7 +52,7 @@ No keys are needed to explore the app. Until Google Maps is connected, Brewly us
 
 1. Open the [Google Cloud Console](https://console.cloud.google.com/) and create or select a project.
 2. Enable **Places API (New)**. For the interactive Google map, also enable **Maps JavaScript API**.
-3. Make sure billing is enabled on the project. Google's usage-based pricing applies.
+3. Make sure billing is enabled on the project. Google requires a payment method, even if your use stays inside the free monthly call limits. Usage beyond those limits is charged at Google's current rates.
 4. Create a server API key and restrict it to **Places API (New)**.
 5. Copy `.env.example` to `.env` and set `GOOGLE_MAPS_API_KEY` to that key.
 6. Optional: create a separate browser key restricted to **Maps JavaScript API** and your website domains, then set `GOOGLE_MAPS_BROWSER_KEY` to it.
@@ -101,7 +107,7 @@ Useful notes:
 - **Places API (New):** `places:searchNearby`, `places:searchText`, `places:autocomplete`, place details and place photos.
 - **Maps JavaScript API:** optional interactive map.
 
-Cafe data, ratings, hours and photos are supplied by Google Maps. Ratings and hours can change, so check with a cafe before you go.
+When live mode is enabled, cafe data, ratings, hours and photos are supplied by Google Maps. Ratings and hours can change, so check with a cafe before you go. In preview mode, all cafes, reviews and hours are sample content.
 
 ## Project structure
 
