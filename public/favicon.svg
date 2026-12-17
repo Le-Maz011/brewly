@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Brewly">
+  <rect width="64" height="64" rx="18" fill="#2B211B"/>
+  <path d="M21 27.5h21v9.5a10.5 10.5 0 0 1-10.5 10.5h0A10.5 10.5 0 0 1 21 37V27.5Z" fill="#F6F0E6"/>
+  <path d="M42 30.5h3.2a4.8 4.8 0 0 1 0 9.6H42" fill="none" stroke="#F6F0E6" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M25.5 15.5c-2.2 2.9 2.2 4.1 0 7M32 14.5c-2.2 2.9 2.2 4.1 0 7M38.5 15.5c-2.2 2.9 2.2 4.1 0 7" fill="none" stroke="#E8B45A" stroke-width="2.8" stroke-linecap="round"/>
+</svg>

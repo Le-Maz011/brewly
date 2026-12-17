@@ -1,0 +1,17 @@
+# dependencies
+node_modules/
+
+# build output
+dist/
+
+# local environment files and secrets
+.env
+.env.*
+!.env.example
+
+# logs and editor files
+*.log
+npm-debug.log*
+.DS_Store
+.vscode/
+.idea/
