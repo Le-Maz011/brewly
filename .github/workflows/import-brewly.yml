@@ -1,0 +1,36 @@
+name: Import Brewly project
+
+on:
+  push:
+    paths:
+      - '.github/workflows/import-brewly.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  import-files:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Download project archive
+        run: |
+          curl -fsSL --retry 3 --retry-delay 3 -A "BrewlyImport/1.0" "https://tmpfiles.org/dl/1797518319.4082c8dabc68514d/wpAJGTtI00NM/brewly-upload.tar.gz" -o "$RUNNER_TEMP/brewly-upload.tar.gz"
+          echo "096f93c817b475643d591ca4bd3efcb2d4bbd001b47777eef7c084b5ba2819be  $RUNNER_TEMP/brewly-upload.tar.gz" | sha256sum -c -
+
+      - name: Extract project files
+        run: tar -xzf "$RUNNER_TEMP/brewly-upload.tar.gz" -C .
+
+      - name: Commit project files
+        run: |
+          git config user.name "Brewly Import"
+          git config user.email "brewly-import@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Nothing new to commit."
+            exit 0
+          fi
+          git commit -m "Add Brewly cafe finder"
+          git push
