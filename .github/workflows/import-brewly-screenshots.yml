@@ -1,0 +1,36 @@
+name: Import Brewly screenshots
+
+on:
+  push:
+    paths:
+      - '.github/workflows/import-brewly-screenshots.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  import-files:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Download screenshot bundle
+        run: |
+          curl -fsSL --retry 3 --retry-delay 3 -A "Mozilla/5.0" "https://tmpfiles.org/dl/1797522250.a05061209727407e/wuA6GDj2HHUE/brewly-shots.tar.gz" -o "$RUNNER_TEMP/brewly-shots.tar.gz"
+          echo "17c9e4f9fd17c34ed7644090b89506b0cd721703de9b6b9c075157a2c8f3df82  $RUNNER_TEMP/brewly-shots.tar.gz" | sha256sum -c -
+
+      - name: Extract README and screenshot files
+        run: tar -xzf "$RUNNER_TEMP/brewly-shots.tar.gz" -C .
+
+      - name: Commit screenshot gallery
+        run: |
+          git config user.name "Brewly Import"
+          git config user.email "brewly-import@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Nothing new to commit."
+            exit 0
+          fi
+          git commit -m "Add screenshot gallery and update README"
+          git push
