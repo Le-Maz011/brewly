@@ -1,6 +1,6 @@
 # Brewly
 
-**Find your next favorite cup.** Brewly is a warm, full-stack cafe finder built with JavaScript, React, Vite and Node.js. It connects to live cafe data from the Google Places API (New) and presents it on an interactive map, with filters, a saved shortlist and rich cafe details.
+**Find your next favorite cup.** Brewly is a warm, full stack cafe finder built with JavaScript, React, Vite and Node.js. It connects to live cafe data from the Google Places API (New) and presents it on an interactive map, with filters, a saved shortlist and rich cafe details.
 
 ![Brewly desktop overview](docs/preview-desktop.webp)
 
